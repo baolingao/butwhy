@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "butwhy"
+version = "0.1.0"
+description = "Stop guessing. Start understanding. Your Python errors, explained."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    {name = "BaolinGao"},
+]
+keywords = [
+    "error",
+    "debugging",
+    "traceback",
+    "ai",
+    "explanation",
+    "developer-tools",
+    "cli",
+    "llm",
+    "openai",
+    "anthropic",
+    "ollama",
+    "butwhy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "build",
+    "twine",
+]
+
+[project.scripts]
+butwhy = "butwhy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/BaolinGao/butwhy"
+Repository = "https://github.com/BaolinGao/butwhy"
+Issues = "https://github.com/BaolinGao/butwhy/issues"
+Changelog = "https://github.com/BaolinGao/butwhy/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["butwhy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["butwhy"]
+omit = ["tests/*"]
